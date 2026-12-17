@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-NZ"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you | Lucks Cleaning Services</title>
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui,sans-serif;max-width:65ch;margin:0 auto;padding:3rem 1.25rem}h1{line-height:1.2}h2{font-size:1.15rem;margin-top:2rem}</style>
+</head><body>
+<p><a href="/">Lucks Cleaning Services</a></p>
+<h1>Thank you</h1>
+<p>We’ve received your request and we’ll be in touch soon.</p>
+<form id="source">
+<fieldset>
+<legend>Where did you find us? (optional)</legend>
+<label><input type="radio" name="How they found us" value="Word of mouth" required> Word of mouth</label><br>
+<label><input type="radio" name="How they found us" value="Facebook" required> Facebook</label><br>
+<label><input type="radio" name="How they found us" value="Instagram" required> Instagram</label><br>
+<label><input type="radio" name="How they found us" value="Google search" required> Google search</label><br>
+<label><input type="radio" name="How they found us" value="Flyer or yard sign" required> Flyer or yard sign</label><br>
+<label><input type="radio" name="How they found us" value="Saw our vehicle or team" required> Saw our vehicle or team</label><br>
+<label><input type="radio" name="How they found us" value="Other" required> Other</label><br>
+<input type="text" name="Other details" id="other" aria-label="Tell us where you found us" placeholder="Tell us where" maxlength="200" hidden disabled>
+</fieldset>
+<input type="hidden" name="_subject" value="How a customer found Lucks">
+<p><button>Send answer</button></p>
+</form>
+<p id="status" role="status"></p>
+<script>
+document.getElementById('source').addEventListener('change', e => {
+  if (e.target.type !== 'radio') return;
+  const o = document.getElementById('other');
+  o.hidden = o.disabled = e.target.value !== 'Other';
+  if (!o.hidden) o.focus();
+});
+document.getElementById('source').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, s = document.getElementById('status'), b = f.querySelector('button');
+  b.disabled = true; s.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/luckscleaningservicesltd@gmail.com', {method:'POST', headers:{Accept:'application/json'}, body:new FormData(f)});
+    const d = await r.json();
+    if (!r.ok || String(d.success) !== 'true') throw 0;
+    f.hidden = true; s.textContent = 'Thanks for letting us know.';
+  } catch { b.disabled = false; s.textContent = 'That didn’t send. Please try again.'; }
+});
+</script>
+<p><a href="/">Back to the home page</a></p>
+</body></html>
