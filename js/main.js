@@ -143,6 +143,46 @@
     var statusBox = document.getElementById('form-status');
     var submitBtn = form.querySelector('button[type="submit"]');
 
+    var started = false;
+    var accepted = false;
+
+    function trackQuote(event) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(event);
+      } catch (err) {
+        // A blocked tracker must never interrupt an enquiry.
+      }
+    }
+
+    form.addEventListener('input', function (e) {
+      if (started || !/^(name|phone|email|service|property|message)$/.test(e.target.name)) return;
+      started = true;
+      trackQuote({ event: 'quote_start' });
+    });
+
+    function confirmQuote() {
+      accepted = true;
+      form.reset();
+      showStatus('success', 'Thank you. Your quote request has been received.');
+      submitBtn.textContent = 'Request sent';
+
+      // Allow the pixel time to send, even when the tag callback is immediate.
+      var leaving = false;
+      function redirect() {
+        if (leaving) return;
+        leaving = true;
+        window.location.replace('thank-you.html');
+      }
+      // The redirect must also work when GTM is delayed or blocked.
+      window.setTimeout(redirect, 1500);
+      trackQuote({
+        event: 'generate_lead',
+        eventCallback: function () { window.setTimeout(redirect, 500); },
+        eventTimeout: 950
+      });
+    }
+
     function setError(field, message) {
       var wrap = field.closest('.field');
       if (!wrap) return;
@@ -189,6 +229,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submitBtn.disabled || accepted) return;
 
       // Honeypot spam trap — if filled, silently drop
       var honey = form.querySelector('[name="_gotcha"]');
@@ -209,8 +250,7 @@
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
         if (response.ok) {
-          form.reset();
-          showStatus('success', '<strong>Thanks — your message is on its way.</strong><br>We\'ll get back to you within one business day.');
+          confirmQuote();
         } else {
           return response.json().then(function (data) {
             var errMsg = (data && data.errors && data.errors.map(function (er) { return er.message; }).join(', '))
@@ -221,6 +261,7 @@
       }).catch(function () {
         showStatus('error', 'Network error — please check your connection and try again, or email us directly.');
       }).finally(function () {
+        if (accepted) return;
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Message';
       });
