@@ -1,5 +1,7 @@
-<!doctype html>
-<html lang="en-NZ"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T93C6QKS"></script>
 <script>
@@ -10,28 +12,140 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Thank you | Lucks Cleaning Services</title>
-<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui,sans-serif;max-width:65ch;margin:0 auto;padding:3rem 1.25rem}h1{line-height:1.2}h2{font-size:1.15rem;margin-top:2rem}</style>
-</head><body>
-<p><a href="/">Lucks Cleaning Services</a></p>
-<h1>Thank you</h1>
-<p>We’ve received your request and we’ll be in touch soon.</p>
-<form id="source">
-<fieldset>
-<legend>Where did you find us? (optional)</legend>
-<label><input type="radio" name="How they found us" value="Word of mouth" required> Word of mouth</label><br>
-<label><input type="radio" name="How they found us" value="Facebook" required> Facebook</label><br>
-<label><input type="radio" name="How they found us" value="Instagram" required> Instagram</label><br>
-<label><input type="radio" name="How they found us" value="Google search" required> Google search</label><br>
-<label><input type="radio" name="How they found us" value="Flyer or yard sign" required> Flyer or yard sign</label><br>
-<label><input type="radio" name="How they found us" value="Saw our vehicle or team" required> Saw our vehicle or team</label><br>
-<label><input type="radio" name="How they found us" value="Other" required> Other</label><br>
-<input type="text" name="Other details" id="other" aria-label="Tell us where you found us" placeholder="Tell us where" maxlength="200" hidden disabled>
-</fieldset>
-<input type="hidden" name="_subject" value="How a customer found Lucks">
-<p><button>Send answer</button></p>
-</form>
-<p id="status" role="status"></p>
+<title>Thank you | Luck's Cleaning Services</title>
+<meta name="description" content="Your quote request has been received by Luck's Cleaning Services.">
+<link rel="canonical" href="https://luckscleaningservices.com/thank-you.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+    .footer-col, .contact-line a { min-width: 0; overflow-wrap: anywhere; }
+    .footer-bottom a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 920px) {
+      .main-nav:not(.is-open) { box-shadow: none; visibility: hidden; }
+      .main-nav a { color: #fff; }
+      .main-nav a:hover { color: var(--pink-soft); }
+      .nav-toggle { position: relative; }
+    }
+    @media (max-width: 560px) {
+      .site-header .container { padding: 0 16px; }
+      .header-right { gap: 12px; }
+      .header-right .btn { font-size: 13px; padding: 10px 14px; }
+      .site-header .logo img { height: 42px; }
+      .page-hero { padding: 122px 0 52px; }
+      .page-content { padding-block: 40px 52px; }
+    }
+    @media (max-width: 360px) {
+      .header-right { gap: 8px; }
+      .site-header .logo img { height: 34px; }
+    }
+    .survey-layout { grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 64px); }
+    .form-card { min-width: 0; }
+    #source fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    #source legend { padding: 0; margin-bottom: 22px; color: var(--navy); font: 700 clamp(22px, 3vw, 28px)/1.25 Sora, sans-serif; }
+    #source legend span { display: block; margin-top: 6px; font: 400 15px/1.5 Inter, sans-serif; color: var(--gray); }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choices label {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 50px;
+      color: var(--navy); font-size: 14px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .choices input { accent-color: var(--blue-dark); width: 17px; height: 17px; flex: none; margin: 0; }
+    .choices label:is(:hover, :focus-within, :has(:checked)) { border-color: var(--blue); background: var(--sky); }
+    .choices label:last-child { grid-column: 1 / -1; }
+    #source .field { margin: 0; }
+    #other { margin-top: 12px; font-size: 16px; }
+    #source button { margin-top: 24px; }
+    #status:empty { display: none; }
+    #status { margin: 16px 0 0; font-weight: 600; color: var(--navy); }
+    #source[hidden] + #status { margin: 0; font: 700 24px/1.35 Sora, sans-serif; }
+    .home-link { display: inline-block; margin-top: 20px; color: var(--blue-dark); font-weight: 700; font-size: 15px; }
+    .home-link:hover { text-decoration: underline; }
+    .team-photo { margin: 0; }
+    .team-photo img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 26%; }
+    .team-photo figcaption { margin-top: 18px; color: var(--gray); font-size: 15px; }
+    .team-photo strong { color: var(--navy); }
+    @media (max-width: 960px) {
+      .survey-layout { grid-template-columns: minmax(0, 640px); justify-content: center; }
+      .team-photo img { aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 560px) {
+      .choices { grid-template-columns: 1fr; gap: 8px; }
+      .choices label { min-height: 46px; padding: 10px 12px; }
+    }
+</style>
+</head>
+<body class="page-inner">
+
+<header class="site-header is-solid">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Luck's Cleaning Services logo">
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a class="header-tel" aria-label="Call 021 0905 8847" href="tel:+642109058847">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h2.7a1 1 0 0 1 .97.76l.9 3.6a1 1 0 0 1-.27.96l-1.4 1.4a13.5 13.5 0 0 0 6 6l1.4-1.4a1 1 0 0 1 .96-.27l3.6.9a1 1 0 0 1 .76.97v2.7A1.5 1.5 0 0 1 18.5 21C10 21 3 14 3 5.5Z"/></svg>
+        <span class="tel-text">021 0905 8847</span>
+      </a>
+      <a href="contact.html" class="btn btn-primary">Free Quote</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">Home</a> / Thank you</div>
+      <h1>Thank you!</h1>
+      <p>We’ve received your quote request. We’ll be in touch soon, usually within one business day.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container split survey-layout">
+      <div class="form-card">
+        <form id="source">
+          <fieldset>
+            <legend>Where did you find us?<span>Optional. Your quote request is already in.</span></legend>
+            <div class="choices">
+                <label><input type="radio" name="How they found us" value="Word of mouth" required> Word of mouth</label>
+                <label><input type="radio" name="How they found us" value="Facebook" required> Facebook</label>
+                <label><input type="radio" name="How they found us" value="Instagram" required> Instagram</label>
+                <label><input type="radio" name="How they found us" value="Google search" required> Google search</label>
+                <label><input type="radio" name="How they found us" value="Flyer or yard sign" required> Flyer or yard sign</label>
+                <label><input type="radio" name="How they found us" value="Saw our vehicle or team" required> Saw our vehicle or team</label>
+                <label><input type="radio" name="How they found us" value="Other" required> Other</label>
+            </div>
+            <div class="field"><input type="text" name="Other details" id="other" aria-label="Tell us where you found us" placeholder="Tell us where" maxlength="200" hidden disabled></div>
+          </fieldset>
+          <input type="hidden" name="_subject" value="How a customer found Lucks">
+          <button class="btn btn-primary" type="submit">Send answer</button>
+        </form>
+        <p id="status" role="status"></p>
+        <a class="home-link" href="index.html">&larr; Back to the home page</a>
+      </div>
+      <figure class="split-media team-photo">
+        <img src="images/team-vehicle.jpg" alt="Jacob and Arlo with their window cleaning equipment">
+        <figcaption><strong>Jacob &amp; Arlo</strong> &middot; Founders of Luck's Cleaning Services</figcaption>
+      </figure>
+    </div>
+  </section>
+
 <script>
 document.getElementById('source').addEventListener('change', e => {
   if (e.target.type !== 'radio') return;
@@ -51,5 +165,66 @@ document.getElementById('source').addEventListener('submit', async e => {
   } catch { b.disabled = false; s.textContent = 'That didn’t send. Please try again.'; }
 });
 </script>
-<p><a href="/">Back to the home page</a></p>
-</body></html>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo footer-logo">
+          <img src="images/logo.png" alt="Luck's Cleaning Services logo">
+        </a>
+        <p>Window cleaning, house &amp; driveway washing, deck &amp; fence restoration across Auckland's North Shore. Careful work, fair prices, no shortcuts.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#windows">Window Cleaning</a></li>
+          <li><a href="services.html#house-washing">House Washing</a></li>
+          <li><a href="services.html#driveway">Driveway Cleaning</a></li>
+          <li><a href="services.html">View All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h2.7a1 1 0 0 1 .97.76l.9 3.6a1 1 0 0 1-.27.96l-1.4 1.4a13.5 13.5 0 0 0 6 6l1.4-1.4a1 1 0 0 1 .96-.27l3.6.9a1 1 0 0 1 .76.97v2.7A1.5 1.5 0 0 1 18.5 21C10 21 3 14 3 5.5Z"/></svg>
+          <a href="tel:+642109058847">021 0905 8847</a>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h2.7a1 1 0 0 1 .97.76l.9 3.6a1 1 0 0 1-.27.96l-1.4 1.4a13.5 13.5 0 0 0 6 6l1.4-1.4a1 1 0 0 1 .96-.27l3.6.9a1 1 0 0 1 .76.97v2.7A1.5 1.5 0 0 1 18.5 21C10 21 3 14 3 5.5Z"/></svg>
+          <a href="mailto:luckscleaningservicesltd@gmail.com">luckscleaningservicesltd@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-9.3C1 8 2.7 4.8 6 4.2c2-.4 3.8.5 6 2.6 2.2-2.1 4-3 6-2.6 3.3.6 5 3.8 3.5 7.5C19 16.5 12 21 12 21Z"/></svg>
+          <span>Serving Auckland's North Shore</span>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:6px;">Get a Free Quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Luck's Cleaning Services. All rights reserved.</span>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <span>Built with care on the North Shore.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/main.js"></script>
+</body>
+</html>
